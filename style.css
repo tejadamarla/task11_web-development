@@ -1,0 +1,93 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: lightgray;     
+    color: black;
+    line-height: 1.6;
+}
+
+/*  Mobile First Grid */
+.container {
+    display: grid;
+    grid-template-areas:
+        "header"
+        "main"
+        "footer";
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    grid-area: header;
+    background: darkslategray; 
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+
+.sidebar {
+    display: none;
+}
+
+/* Main content */
+.main {
+    grid-area: main;
+    padding: 1.5rem;
+    background: white;
+}
+
+/* Footer */
+.footer {
+    grid-area: footer;
+    background: darkslategray;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+}
+
+/*  Tablet Layout */
+@media (min-width: 768px) {
+    .container {
+        grid-template-areas:
+            "header header"
+            "sidebar main"
+            "footer footer";
+        grid-template-columns: 240px 1fr;
+    }
+
+    .sidebar {
+        grid-area: sidebar;
+        display: flex;
+        background: slategray;
+        color: whitesmoke;
+        padding: 1.2rem;
+    }
+
+    .sidebar ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        font-size: 0.95rem;
+    }
+}
+
+/*  Desktop Layout  */
+@media (min-width: 1024px) {
+    .container {
+        grid-template-columns: 260px 1fr;
+    }
+
+    .main {
+        padding: 2rem;
+    }
+}
